@@ -24,6 +24,14 @@ class EarlyStopping:
         self.save_path = save_path
 
     def __call__(self, val_loss, model):
+        """
+        Call the model and savepoint.
+
+        Args:
+            self: (todo): write your description
+            val_loss: (todo): write your description
+            model: (todo): write your description
+        """
 
         score = -val_loss
 

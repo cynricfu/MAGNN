@@ -16,6 +16,21 @@ class MAGNN_metapath_specific(nn.Module):
                  alpha=0.01,
                  use_minibatch=False,
                  attn_switch=False):
+        """
+        Initialize rnn.
+
+        Args:
+            self: (todo): write your description
+            etypes: (todo): write your description
+            out_dim: (int): write your description
+            num_heads: (int): write your description
+            rnn_type: (todo): write your description
+            r_vec: (int): write your description
+            attn_drop: (todo): write your description
+            alpha: (float): write your description
+            use_minibatch: (bool): write your description
+            attn_switch: (int): write your description
+        """
         super(MAGNN_metapath_specific, self).__init__()
         self.out_dim = out_dim
         self.num_heads = num_heads
@@ -64,15 +79,36 @@ class MAGNN_metapath_specific(nn.Module):
             nn.init.xavier_normal_(self.attn.data, gain=1.414)
 
     def edge_softmax(self, g):
+        """
+        Perform softmax.
+
+        Args:
+            self: (todo): write your description
+            g: (todo): write your description
+        """
         attention = self.softmax(g, g.edata.pop('a'))
         # Dropout attention scores and save them
         g.edata['a_drop'] = self.attn_drop(attention)
 
     def message_passing(self, edges):
+        """
+        Returns the message.
+
+        Args:
+            self: (todo): write your description
+            edges: (str): write your description
+        """
         ft = edges.data['eft'] * edges.data['a_drop']
         return {'ft': ft}
 
     def forward(self, inputs):
+        """
+        Forward computation. forward.
+
+        Args:
+            self: (todo): write your description
+            inputs: (todo): write your description
+        """
         # features: num_all_nodes x out_dim
         if self.use_minibatch:
             g, features, type_mask, edge_metapath_indices, target_idx = inputs
@@ -193,6 +229,21 @@ class MAGNN_ctr_ntype_specific(nn.Module):
                  r_vec=None,
                  attn_drop=0.5,
                  use_minibatch=False):
+        """
+        Initialize the network.
+
+        Args:
+            self: (todo): write your description
+            num_metapaths: (int): write your description
+            etypes_list: (list): write your description
+            out_dim: (int): write your description
+            num_heads: (int): write your description
+            attn_vec_dim: (int): write your description
+            rnn_type: (todo): write your description
+            r_vec: (int): write your description
+            attn_drop: (todo): write your description
+            use_minibatch: (bool): write your description
+        """
         super(MAGNN_ctr_ntype_specific, self).__init__()
         self.out_dim = out_dim
         self.num_heads = num_heads
@@ -220,6 +271,13 @@ class MAGNN_ctr_ntype_specific(nn.Module):
         nn.init.xavier_normal_(self.fc2.weight, gain=1.414)
 
     def forward(self, inputs):
+        """
+        Forward computation.
+
+        Args:
+            self: (todo): write your description
+            inputs: (todo): write your description
+        """
         if self.use_minibatch:
             g_list, features, type_mask, edge_metapath_indices_list, target_idx_list = inputs
 

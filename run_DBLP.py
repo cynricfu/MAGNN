@@ -19,6 +19,22 @@ etypes_list = [[0, 1], [0, 2, 3, 1], [0, 4, 5, 1]]
 
 def run_model_DBLP(feats_type, hidden_dim, num_heads, attn_vec_dim, rnn_type,
                    num_epochs, patience, batch_size, neighbor_samples, repeat, save_postfix):
+    """
+    Runs the model.
+
+    Args:
+        feats_type: (todo): write your description
+        hidden_dim: (int): write your description
+        num_heads: (int): write your description
+        attn_vec_dim: (int): write your description
+        rnn_type: (todo): write your description
+        num_epochs: (int): write your description
+        patience: (todo): write your description
+        batch_size: (int): write your description
+        neighbor_samples: (int): write your description
+        repeat: (int): write your description
+        save_postfix: (str): write your description
+    """
     adjlists, edge_metapath_indices_list, features_list, adjM, type_mask, labels, train_val_test_idx = load_DBLP_data()
     device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
     features_list = [torch.FloatTensor(features).to(device) for features in features_list]
