@@ -8,12 +8,27 @@ from sklearn.svm import LinearSVC
 
 
 def idx_to_one_hot(idx_arr):
+    """
+    Return indices of indices to indices of indices.
+
+    Args:
+        idx_arr: (str): write your description
+    """
     one_hot = np.zeros((idx_arr.shape[0], idx_arr.max() + 1))
     one_hot[np.arange(idx_arr.shape[0]), idx_arr] = 1
     return one_hot
 
 
 def kmeans_test(X, y, n_clusters, repeat=10):
+    """
+    Calculate kmeans
+
+    Args:
+        X: (todo): write your description
+        y: (todo): write your description
+        n_clusters: (int): write your description
+        repeat: (int): write your description
+    """
     nmi_list = []
     ari_list = []
     for _ in range(repeat):
@@ -27,6 +42,15 @@ def kmeans_test(X, y, n_clusters, repeat=10):
 
 
 def svm_test(X, y, test_sizes=(0.2, 0.4, 0.6, 0.8), repeat=10):
+    """
+    Perform the model.
+
+    Args:
+        X: (todo): write your description
+        y: (todo): write your description
+        test_sizes: (int): write your description
+        repeat: (int): write your description
+    """
     random_states = [182318 + i for i in range(repeat)]
     result_macro_f1_list = []
     result_micro_f1_list = []
@@ -49,6 +73,14 @@ def svm_test(X, y, test_sizes=(0.2, 0.4, 0.6, 0.8), repeat=10):
 
 
 def evaluate_results_nc(embeddings, labels, num_classes):
+    """
+    Evaluate the model on embeddings.
+
+    Args:
+        embeddings: (todo): write your description
+        labels: (str): write your description
+        num_classes: (int): write your description
+    """
     print('SVM test')
     svm_macro_f1_list, svm_micro_f1_list = svm_test(embeddings, labels)
     print('Macro-F1: ' + ', '.join(['{:.6f}~{:.6f} ({:.1f})'.format(macro_f1_mean, macro_f1_std, train_size) for
@@ -66,6 +98,14 @@ def evaluate_results_nc(embeddings, labels, num_classes):
 
 
 def parse_adjlist(adjlist, edge_metapath_indices, samples=None):
+    """
+    Parse a list of the adjacency matrix.
+
+    Args:
+        adjlist: (list): write your description
+        edge_metapath_indices: (str): write your description
+        samples: (array): write your description
+    """
     edges = []
     nodes = set()
     result_indices = []
@@ -102,6 +142,16 @@ def parse_adjlist(adjlist, edge_metapath_indices, samples=None):
 
 
 def parse_minibatch(adjlists, edge_metapath_indices_list, idx_batch, device, samples=None):
+    """
+    Finds the minimum minibatch.
+
+    Args:
+        adjlists: (list): write your description
+        edge_metapath_indices_list: (str): write your description
+        idx_batch: (todo): write your description
+        device: (todo): write your description
+        samples: (array): write your description
+    """
     g_list = []
     result_indices_list = []
     idx_batch_mapped_list = []
@@ -127,6 +177,17 @@ def parse_minibatch(adjlists, edge_metapath_indices_list, idx_batch, device, sam
 
 
 def parse_adjlist_LastFM(adjlist, edge_metapath_indices, samples=None, exclude=None, offset=None, mode=None):
+    """
+    Parse a list of adjacency.
+
+    Args:
+        adjlist: (list): write your description
+        edge_metapath_indices: (str): write your description
+        samples: (array): write your description
+        exclude: (todo): write your description
+        offset: (float): write your description
+        mode: (todo): write your description
+    """
     edges = []
     nodes = set()
     result_indices = []
@@ -182,6 +243,18 @@ def parse_adjlist_LastFM(adjlist, edge_metapath_indices, samples=None, exclude=N
 
 
 def parse_minibatch_LastFM(adjlists_ua, edge_metapath_indices_list_ua, user_artist_batch, device, samples=None, use_masks=None, offset=None):
+    """
+    Parses the minimum neighbors.
+
+    Args:
+        adjlists_ua: (list): write your description
+        edge_metapath_indices_list_ua: (str): write your description
+        user_artist_batch: (todo): write your description
+        device: (todo): write your description
+        samples: (array): write your description
+        use_masks: (bool): write your description
+        offset: (int): write your description
+    """
     g_lists = [[], []]
     result_indices_lists = [[], []]
     idx_batch_mapped_lists = [[], []]
@@ -211,6 +284,16 @@ def parse_minibatch_LastFM(adjlists_ua, edge_metapath_indices_list_ua, user_arti
 
 class index_generator:
     def __init__(self, batch_size, num_data=None, indices=None, shuffle=True):
+        """
+        Initialize the index.
+
+        Args:
+            self: (todo): write your description
+            batch_size: (int): write your description
+            num_data: (int): write your description
+            indices: (list): write your description
+            shuffle: (bool): write your description
+        """
         if num_data is not None:
             self.num_data = num_data
             self.indices = np.arange(num_data)
@@ -224,18 +307,42 @@ class index_generator:
             np.random.shuffle(self.indices)
 
     def next(self):
+        """
+        Returns the next batch.
+
+        Args:
+            self: (todo): write your description
+        """
         if self.num_iterations_left() <= 0:
             self.reset()
         self.iter_counter += 1
         return np.copy(self.indices[(self.iter_counter - 1) * self.batch_size:self.iter_counter * self.batch_size])
 
     def num_iterations(self):
+        """
+        Returns the number of examples.
+
+        Args:
+            self: (todo): write your description
+        """
         return int(np.ceil(self.num_data / self.batch_size))
 
     def num_iterations_left(self):
+        """
+        Return the number of num_iterations in the iterations.
+
+        Args:
+            self: (todo): write your description
+        """
         return self.num_iterations() - self.iter_counter
 
     def reset(self):
+        """
+        Reset all the indices.
+
+        Args:
+            self: (todo): write your description
+        """
         if self.shuffle:
             np.random.shuffle(self.indices)
         self.iter_counter = 0

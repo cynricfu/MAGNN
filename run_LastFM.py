@@ -31,6 +31,22 @@ expected_metapaths = [
 
 def run_model_LastFM(feats_type, hidden_dim, num_heads, attn_vec_dim, rnn_type,
                      num_epochs, patience, batch_size, neighbor_samples, repeat, save_postfix):
+    """
+    Runs the model on a model.
+
+    Args:
+        feats_type: (str): write your description
+        hidden_dim: (int): write your description
+        num_heads: (int): write your description
+        attn_vec_dim: (int): write your description
+        rnn_type: (str): write your description
+        num_epochs: (int): write your description
+        patience: (todo): write your description
+        batch_size: (int): write your description
+        neighbor_samples: (int): write your description
+        repeat: (int): write your description
+        save_postfix: (str): write your description
+    """
     adjlists_ua, edge_metapath_indices_list_ua, _, type_mask, train_val_test_pos_user_artist, train_val_test_neg_user_artist = load_LastFM_data()
     device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
     features_list = []

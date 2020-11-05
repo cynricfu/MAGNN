@@ -64,6 +64,14 @@ def get_metapath_neighbor_pairs(M, type_mask, expected_metapaths):
 
 
 def get_networkx_graph(neighbor_pairs, type_mask, ctr_ntype):
+    """
+    Build a networkx graph from a list of edges.
+
+    Args:
+        neighbor_pairs: (str): write your description
+        type_mask: (str): write your description
+        ctr_ntype: (str): write your description
+    """
     indices = np.where(type_mask == ctr_ntype)[0]
     idx_mapping = {}
     for i, idx in enumerate(indices):
@@ -83,6 +91,12 @@ def get_networkx_graph(neighbor_pairs, type_mask, ctr_ntype):
 
 
 def get_edge_metapath_idx_array(neighbor_pairs):
+    """
+    Returns the indices of all pairs of the pairs of pairs of pairs of pairs of pairs of pairs.
+
+    Args:
+        neighbor_pairs: (str): write your description
+    """
     all_edge_metapath_idx_array = []
     for metapath_neighbor_pairs in neighbor_pairs:
         sorted_metapath_neighbor_pairs = sorted(metapath_neighbor_pairs.items())

@@ -22,6 +22,21 @@ etypes_lists = [[[0, 1], [2, 3]],
 
 def run_model_IMDB(feats_type, num_layers, hidden_dim, num_heads, attn_vec_dim, rnn_type,
                    num_epochs, patience, repeat, save_postfix):
+    """
+    Run the model.
+
+    Args:
+        feats_type: (str): write your description
+        num_layers: (int): write your description
+        hidden_dim: (int): write your description
+        num_heads: (int): write your description
+        attn_vec_dim: (int): write your description
+        rnn_type: (str): write your description
+        num_epochs: (int): write your description
+        patience: (todo): write your description
+        repeat: (int): write your description
+        save_postfix: (str): write your description
+    """
     nx_G_lists, edge_metapath_indices_lists, features_list, adjM, type_mask, labels, train_val_test_idx = load_IMDB_data()
     device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
     features_list = [torch.FloatTensor(features.todense()).to(device) for features in features_list]

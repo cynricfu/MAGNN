@@ -5,6 +5,12 @@ import pickle
 
 
 def load_IMDB_data(prefix='data/preprocessed/IMDB_processed'):
+    """
+    Loads the estimation dataset.
+
+    Args:
+        prefix: (str): write your description
+    """
     G00 = nx.read_adjlist(prefix + '/0/0-1-0.adjlist', create_using=nx.MultiDiGraph)
     G01 = nx.read_adjlist(prefix + '/0/0-2-0.adjlist', create_using=nx.MultiDiGraph)
     G10 = nx.read_adjlist(prefix + '/1/1-0-1.adjlist', create_using=nx.MultiDiGraph)
@@ -34,6 +40,12 @@ def load_IMDB_data(prefix='data/preprocessed/IMDB_processed'):
 
 
 def load_DBLP_data(prefix='data/preprocessed/DBLP_processed'):
+    """
+    Loads pickle dataset.
+
+    Args:
+        prefix: (str): write your description
+    """
     in_file = open(prefix + '/0/0-1-0.adjlist', 'r')
     adjlist00 = [line.strip() for line in in_file]
     adjlist00 = adjlist00[3:]
@@ -77,6 +89,12 @@ def load_DBLP_data(prefix='data/preprocessed/DBLP_processed'):
 
 
 def load_LastFM_data(prefix='data/preprocessed/LastFM_processed'):
+    """
+    Loads pickled summaries
+
+    Args:
+        prefix: (str): write your description
+    """
     in_file = open(prefix + '/0/0-1-0.adjlist', 'r')
     adjlist00 = [line.strip() for line in in_file]
     adjlist00 = adjlist00
@@ -133,6 +151,13 @@ def load_LastFM_data(prefix='data/preprocessed/LastFM_processed'):
 
 # load skipgram-format embeddings, treat missing node embeddings as zero vectors
 def load_skipgram_embedding(path, num_embeddings):
+    """
+    Load embeddings.
+
+    Args:
+        path: (str): write your description
+        num_embeddings: (int): write your description
+    """
     count = 0
     with open(path, 'r') as infile:
         _, dim = list(map(int, infile.readline().strip().split(' ')))
@@ -147,6 +172,15 @@ def load_skipgram_embedding(path, num_embeddings):
 
 # load metapath2vec embeddings
 def load_metapath2vec_embedding(path, type_list, num_embeddings_list, offset_list):
+    """
+    Load embeddings from embeddings file.
+
+    Args:
+        path: (str): write your description
+        type_list: (str): write your description
+        num_embeddings_list: (int): write your description
+        offset_list: (list): write your description
+    """
     count = 0
     with open(path, 'r') as infile:
         _, dim = list(map(int, infile.readline().strip().split(' ')))
@@ -164,6 +198,12 @@ def load_metapath2vec_embedding(path, type_list, num_embeddings_list, offset_lis
 
 
 def load_glove_vectors(dim=50):
+    """
+    Load vectors from an embedding file.
+
+    Args:
+        dim: (int): write your description
+    """
     print('Loading GloVe pretrained word vectors')
     file_paths = {
         50: 'data/wordvec/GloVe/glove.6B.50d.txt',

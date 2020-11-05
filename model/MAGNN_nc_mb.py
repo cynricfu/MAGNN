@@ -18,6 +18,21 @@ class MAGNN_nc_mb_layer(nn.Module):
                  attn_vec_dim,
                  rnn_type='gru',
                  attn_drop=0.5):
+        """
+        Initialize the network.
+
+        Args:
+            self: (todo): write your description
+            num_metapaths: (int): write your description
+            num_edge_type: (int): write your description
+            etypes_list: (list): write your description
+            in_dim: (int): write your description
+            out_dim: (int): write your description
+            num_heads: (int): write your description
+            attn_vec_dim: (int): write your description
+            rnn_type: (todo): write your description
+            attn_drop: (todo): write your description
+        """
         super(MAGNN_nc_mb_layer, self).__init__()
         self.in_dim = in_dim
         self.out_dim = out_dim
@@ -53,6 +68,13 @@ class MAGNN_nc_mb_layer(nn.Module):
         nn.init.xavier_normal_(self.fc.weight, gain=1.414)
 
     def forward(self, inputs):
+        """
+        Forward computation.
+
+        Args:
+            self: (todo): write your description
+            inputs: (todo): write your description
+        """
         # ctr_ntype-specific layers
         h = self.ctr_ntype_layer(inputs)
 
@@ -72,6 +94,22 @@ class MAGNN_nc_mb(nn.Module):
                  attn_vec_dim,
                  rnn_type='gru',
                  dropout_rate=0.5):
+        """
+        Initialize the network.
+
+        Args:
+            self: (todo): write your description
+            num_metapaths: (int): write your description
+            num_edge_type: (int): write your description
+            etypes_list: (list): write your description
+            feats_dim_list: (str): write your description
+            hidden_dim: (int): write your description
+            out_dim: (int): write your description
+            num_heads: (int): write your description
+            attn_vec_dim: (int): write your description
+            rnn_type: (todo): write your description
+            dropout_rate: (float): write your description
+        """
         super(MAGNN_nc_mb, self).__init__()
         self.hidden_dim = hidden_dim
 
@@ -98,6 +136,13 @@ class MAGNN_nc_mb(nn.Module):
                                         attn_drop=dropout_rate)
 
     def forward(self, inputs):
+        """
+        Perform computation.
+
+        Args:
+            self: (todo): write your description
+            inputs: (todo): write your description
+        """
         g_list, features_list, type_mask, edge_metapath_indices_list, target_idx_list = inputs
 
         # ntype-specific transformation
